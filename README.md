@@ -101,7 +101,7 @@ dotnet --version
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/aliutkupekel/Kamsoft.ContentParser.git
 ```
 
 Enter the project directory:
