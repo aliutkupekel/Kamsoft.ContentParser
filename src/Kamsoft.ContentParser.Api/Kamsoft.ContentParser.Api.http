@@ -1,0 +1,64 @@
+@host = http://localhost:5072
+
+### Service status
+GET {{host}}/
+Accept: application/json
+
+### Parse valid CSV
+POST {{host}}/api/v1/parse-content
+Content-Type: application/json
+Accept: application/json
+
+{
+  "type": "CSV",
+  "content": "bmFtZSxhZ2UsY2l0eQpBbGksMjUsV2Fyc2F3CkF5c2UsMjMsS3Jha293"
+}
+
+### Parse valid INTERNAL_JSON
+POST {{host}}/api/v1/parse-content
+Content-Type: application/json
+Accept: application/json
+
+{
+  "type": "INTERNAL_JSON",
+  "content": "W3sibmFtZSI6IkFsaSIsImFnZSI6MjV9LHsibmFtZSI6IkF5c2UiLCJhZ2UiOjIzfV0="
+}
+
+### Invalid Base64
+POST {{host}}/api/v1/parse-content
+Content-Type: application/json
+Accept: application/json
+
+{
+  "type": "CSV",
+  "content": "not-valid-base64!"
+}
+
+### Missing content type
+POST {{host}}/api/v1/parse-content
+Content-Type: application/json
+Accept: application/json
+
+{
+  "content": "bmFtZSxhZ2UKQWxpLDI1"
+}
+
+### Invalid CSV column count
+POST {{host}}/api/v1/parse-content
+Content-Type: application/json
+Accept: application/json
+
+{
+  "type": "CSV",
+  "content": "bmFtZSxhZ2UKQWxp"
+}
+
+### Invalid INTERNAL_JSON
+POST {{host}}/api/v1/parse-content
+Content-Type: application/json
+Accept: application/json
+
+{
+  "type": "INTERNAL_JSON",
+  "content": "eyJuYW1lIjoiQWxpIiwiYWdlIjp9"
+}
